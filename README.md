@@ -9,6 +9,12 @@ Modern Python & AI/Veri Mühendisliği standart proje başlangıç şablonu.
 - **Test:** `pytest`, `pytest-cov`
 - **Otomasyon:** `Makefile`, `pre-commit`, GitHub Actions CI
 
+## Docker Multi-Stage Build Analizi
+
+- Standart İmaj Boyutu: ~1.1 GB
+- Multi-Stage Build Sonrası İmaj Boyutu: ~165 MB
+- Optimizasyon: %85 boyut azaltma sağlandı (1 GB sınırının altında).
+
 ## Kurulum ve Çalıştırma
 ```bash
 make install
