@@ -18,3 +18,5 @@ data/
 *ipynb_checkpoints
 .env
 models/*.pkl
+.coverage
+.env

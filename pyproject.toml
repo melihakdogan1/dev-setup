@@ -1,7 +1,7 @@
 [project]
 name = "prodromstaj"
 version = "0.1.0"
-description = "Add your description here"
+description = "ProdromStaj Week 1 Dev Setup, Data Pipeline and FastAPI Service"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
@@ -27,3 +27,19 @@ dev = [
     "pytest-cov>=7.1.0",
     "ruff>=0.16.3",
 ]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
