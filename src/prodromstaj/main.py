@@ -5,7 +5,10 @@ app = FastAPI()
 
 @app.get("/")
 def read_root() -> dict[str, str]:
-    return {"message": "Hello World"}
+    return {
+        "message": "Hello from FastAPI & Docker",
+        "status": "active",
+    }
 
 
 @app.get("/health")
