@@ -1,21 +1,30 @@
+# Stage 1: Build stage
+FROM ghcr.io/astral-sh/uv:0.4.20 AS uv_bin
 FROM python:3.12-slim AS builder
-
-COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 
 WORKDIR /app
 
+ENV UV_COMPILE_BYTECODE=1
+ENV UV_LINK_MODE=copy
+
+COPY --from=uv_bin /uv /uvx /bin/
+
 COPY pyproject.toml uv.lock ./
+
 RUN uv sync --frozen --no-dev --no-install-project
 
-FROM python:3.12-slim AS runtime
+COPY src/ ./src/
+RUN uv sync --frozen --no-dev
+
+# Stage 2: Final runtime stage
+FROM python:3.12-slim
 
 WORKDIR /app
 
 COPY --from=builder /app/.venv /app/.venv
-ENV PATH="/app/.venv/bin:$PATH"
-ENV PYTHONPATH="/app/src:$PYTHONPATH"
+COPY src/ ./src/
 
-COPY src/ /app/src/
+ENV PATH="/app/.venv/bin:$PATH"
 
 EXPOSE 8000
 
